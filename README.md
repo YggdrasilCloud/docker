@@ -4,8 +4,8 @@ Image Docker basée sur FrankenPHP pour les applications Symfony.
 
 ## Images disponibles
 
-- `ghcr.io/roukmoute/yggdrasilcloud-runtime:0.1` - Version production (par défaut)
-- `ghcr.io/roukmoute/yggdrasilcloud-runtime:0.1-dev` - Version développement (avec Xdebug et outils)
+- `ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1` - Version production (par défaut)
+- `ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1-dev` - Version développement (avec Xdebug et outils)
 
 ## Utilisation
 
@@ -16,7 +16,7 @@ docker run --rm -it \
   -v ./:/app \
   -w /app \
   --user $(id -u):$(id -g) \
-  ghcr.io/roukmoute/yggdrasilcloud-runtime:0.1-dev \
+  ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1-dev \
   composer install
 ```
 
@@ -25,7 +25,7 @@ docker run --rm -it \
 ```bash
 docker run --rm -it \
   -p 8080:8080 \
-  ghcr.io/roukmoute/yggdrasilcloud-runtime:0.1
+  ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1
 ```
 
 ## Structure

@@ -37,10 +37,10 @@ if [ ! -f /app/composer.json ]; then
 ║     rm -rf api                                                                                                                          ║
 ║                                                                                                                                         ║
 ║  2. Créer le projet Symfony :                                                                                                           ║
-║     docker run --rm -it -v ./:/app -w /app --user $(id -u):$(id -g) ghcr.io/roukmoute/yggdrasilcloud-runtime:0.1 composer create-project symfony/skeleton: api  ║
+║     docker run --rm -it -v ./:/app -w /app --user $(id -u):$(id -g) ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1 composer create-project symfony/skeleton: api  ║
 ║                                                                                                                                         ║
 ║  3. Installer le runtime FrankenPHP :                                                                                                   ║
-║     docker run --rm -it -v ./api:/app -w /app --user $(id -u):$(id -g) ghcr.io/roukmoute/yggdrasilcloud-runtime:0.1 composer require runtime/frankenphp-symfony ║
+║     docker run --rm -it -v ./api:/app -w /app --user $(id -u):$(id -g) ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1 composer require runtime/frankenphp-symfony ║
 ║                                                                                                                                         ║
 ║  4. Redémarrer les services :                                                                                                           ║
 ║     docker compose up                                                                                                                   ║
