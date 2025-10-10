@@ -6,6 +6,9 @@ ARG PHP_TAG=1.9-php8
 ############################
 FROM dunglas/frankenphp:${PHP_TAG} AS base
 
+# Link to GitHub repository
+LABEL org.opencontainers.image.source=https://github.com/YggdrasilCloud/docker
+
 # Certaines images démarrent en www-data ; on passe root pour installer
 USER root
 
