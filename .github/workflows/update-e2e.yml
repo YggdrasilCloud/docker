@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: YggdrasilCloud/tests-e2e
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.GH_PAT }}
           submodules: true
 
       - name: Update docker-submodule to latest commit
@@ -30,9 +30,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Update docker-submodule to ${{ github.sha }}
-
-Automated update triggered by push to YggdrasilCloud/docker
-Commit: ${{ github.event.head_commit.message }}"
+            git commit -m "Update docker-submodule to ${{ github.sha }}\n\nAutomated update triggered by push to YggdrasilCloud/docker\nCommit: ${{ github.event.head_commit.message }}"
             git push origin main
           fi
