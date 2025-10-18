@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-ARG PHP_TAG=1.9-php8
+ARG PHP_TAG=1.9-php8.4
 
 ############################
 # Base runtime minimale (prod par défaut)
