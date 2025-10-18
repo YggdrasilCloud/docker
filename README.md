@@ -1,31 +1,39 @@
 # YggdrasilCloud Docker Runtime
 
-Image Docker basée sur FrankenPHP pour les applications Symfony.
+Image Docker de base basée sur FrankenPHP pour les applications Symfony.
 
 ## Images disponibles
 
-- `ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1` - Version production (par défaut)
-- `ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1-dev` - Version développement (avec Xdebug et outils)
+Ce repository produit l'**image de base de développement** :
+- `ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:main` - Image de base avec PHP 8.4, Xdebug, Composer et outils de dev
+- `ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1` - Version taguée de l'image de base
+
+Les **images de production** (contenant l'application) sont construites dans les repos d'application (ex: `core`).
 
 ## Utilisation
 
-### Développement
+### Développement local
+
+Utilisez cette image comme base pour votre environnement de développement :
 
 ```bash
 docker run --rm -it \
   -v ./:/app \
   -w /app \
   --user $(id -u):$(id -g) \
-  ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1-dev \
+  ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:main \
   composer install
 ```
 
-### Production
+### Dans un Dockerfile d'application
 
-```bash
-docker run --rm -it \
-  -p 8080:8080 \
-  ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1
+```dockerfile
+FROM ghcr.io/yggdrasilcloud/yggdrasilcloud-runtime:0.1 AS base
+
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --optimize-autoloader
+COPY . .
 ```
 
 ## Structure
@@ -36,19 +44,14 @@ docker run --rm -it \
 
 ## Build local
 
-### Build de l'image de développement
+### Build de l'image de base de développement
 
 ```bash
 cd images/server
-docker build --target dev -t yggdrasilcloud-runtime:dev .
+docker build --target dev -t yggdrasilcloud-runtime:local-dev .
 ```
 
-### Build de l'image de production
-
-```bash
-cd images/server
-docker build --target prod -t yggdrasilcloud-runtime:prod .
-```
+**Note** : Ce repo construit uniquement l'image de base. Pour construire une image de production complète avec l'application, utilisez le Dockerfile dans le repo de l'application (ex: `core`).
 
 ## GitHub Actions
 
