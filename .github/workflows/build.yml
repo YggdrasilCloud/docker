@@ -50,24 +50,12 @@ jobs:
             type=raw,value=0.1,enable={{is_default_branch}}
             type=sha
 
-      - name: Build and push Docker image (dev)
+      - name: Build and push base development image
         uses: docker/build-push-action@v5
         with:
           context: ./images/server
           file: ./images/server/Dockerfile
           target: dev
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta.outputs.tags }}-dev
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Build and push Docker image (prod)
-        uses: docker/build-push-action@v5
-        with:
-          context: ./images/server
-          file: ./images/server/Dockerfile
-          target: prod
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
