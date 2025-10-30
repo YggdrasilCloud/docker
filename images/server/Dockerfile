@@ -13,7 +13,7 @@ LABEL org.opencontainers.image.source=https://github.com/YggdrasilCloud/docker
 USER root
 
 # Extensions PHP strictement nécessaires
-RUN install-php-extensions pdo_pgsql intl opcache zip redis gd
+RUN install-php-extensions pdo_pgsql intl opcache zip redis gd bcmath
 
 # Installer libvips pour la génération de thumbnails performante
 RUN apt-get update \
