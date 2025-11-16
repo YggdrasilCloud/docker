@@ -139,6 +139,13 @@ RUN apt-get update \
 # Composer pour le dev
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
+# Dummy symfony-cmd to prevent errors when using --no-plugins
+# (Composer plugins provide symfony-cmd, but --no-plugins disables them)
+RUN set -eux; \
+    echo '#!/bin/sh' > /usr/local/bin/symfony-cmd; \
+    echo 'exit 0' >> /usr/local/bin/symfony-cmd; \
+    chmod 755 /usr/local/bin/symfony-cmd
+
 # Configuration Xdebug
 RUN { \
       echo "zend_extension=$(php-config --extension-dir)/xdebug.so"; \
