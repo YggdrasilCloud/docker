@@ -15,9 +15,10 @@ USER root
 # Extensions PHP strictement nécessaires
 RUN install-php-extensions pdo_pgsql intl opcache zip redis gd bcmath
 
-# Installer libvips pour la génération de thumbnails performante
+# Installer libvips pour la génération de thumbnails images
+# Installer ffmpeg pour la génération de thumbnails vidéo
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libvips-tools \
+ && apt-get install -y --no-install-recommends libvips-tools ffmpeg \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
